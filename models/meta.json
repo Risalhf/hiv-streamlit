@@ -1,0 +1,276 @@
+{
+ "fitur": [
+  "time",
+  "trt",
+  "age",
+  "wtkg",
+  "hemo",
+  "homo",
+  "drugs",
+  "karnof",
+  "oprior",
+  "z30",
+  "preanti",
+  "race",
+  "gender",
+  "str2",
+  "strat",
+  "symptom",
+  "treat",
+  "offtrt",
+  "cd40",
+  "cd420",
+  "cd80",
+  "cd820"
+ ],
+ "rentang": {
+  "time": {
+   "min": 14.0,
+   "max": 1231.0,
+   "median": 997.0,
+   "nilai_unik": null
+  },
+  "trt": {
+   "min": 0.0,
+   "max": 3.0,
+   "median": 2.0,
+   "nilai_unik": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "age": {
+   "min": 12.0,
+   "max": 70.0,
+   "median": 34.0,
+   "nilai_unik": null
+  },
+  "wtkg": {
+   "min": 31.0,
+   "max": 159.93936,
+   "median": 74.3904,
+   "nilai_unik": null
+  },
+  "hemo": {
+   "min": 0.0,
+   "max": 1.0,
+   "median": 0.0,
+   "nilai_unik": [
+    0,
+    1
+   ]
+  },
+  "homo": {
+   "min": 0.0,
+   "max": 1.0,
+   "median": 1.0,
+   "nilai_unik": [
+    0,
+    1
+   ]
+  },
+  "drugs": {
+   "min": 0.0,
+   "max": 1.0,
+   "median": 0.0,
+   "nilai_unik": [
+    0,
+    1
+   ]
+  },
+  "karnof": {
+   "min": 70.0,
+   "max": 100.0,
+   "median": 100.0,
+   "nilai_unik": [
+    70,
+    80,
+    90,
+    100
+   ]
+  },
+  "oprior": {
+   "min": 0.0,
+   "max": 1.0,
+   "median": 0.0,
+   "nilai_unik": [
+    0,
+    1
+   ]
+  },
+  "z30": {
+   "min": 0.0,
+   "max": 1.0,
+   "median": 1.0,
+   "nilai_unik": [
+    0,
+    1
+   ]
+  },
+  "preanti": {
+   "min": 0.0,
+   "max": 2851.0,
+   "median": 142.0,
+   "nilai_unik": null
+  },
+  "race": {
+   "min": 0.0,
+   "max": 1.0,
+   "median": 0.0,
+   "nilai_unik": [
+    0,
+    1
+   ]
+  },
+  "gender": {
+   "min": 0.0,
+   "max": 1.0,
+   "median": 1.0,
+   "nilai_unik": [
+    0,
+    1
+   ]
+  },
+  "str2": {
+   "min": 0.0,
+   "max": 1.0,
+   "median": 1.0,
+   "nilai_unik": [
+    0,
+    1
+   ]
+  },
+  "strat": {
+   "min": 1.0,
+   "max": 3.0,
+   "median": 2.0,
+   "nilai_unik": [
+    1,
+    2,
+    3
+   ]
+  },
+  "symptom": {
+   "min": 0.0,
+   "max": 1.0,
+   "median": 0.0,
+   "nilai_unik": [
+    0,
+    1
+   ]
+  },
+  "treat": {
+   "min": 0.0,
+   "max": 1.0,
+   "median": 1.0,
+   "nilai_unik": [
+    0,
+    1
+   ]
+  },
+  "offtrt": {
+   "min": 0.0,
+   "max": 1.0,
+   "median": 0.0,
+   "nilai_unik": [
+    0,
+    1
+   ]
+  },
+  "cd40": {
+   "min": 0.0,
+   "max": 1199.0,
+   "median": 340.0,
+   "nilai_unik": null
+  },
+  "cd420": {
+   "min": 49.0,
+   "max": 1119.0,
+   "median": 353.0,
+   "nilai_unik": null
+  },
+  "cd80": {
+   "min": 40.0,
+   "max": 5011.0,
+   "median": 893.0,
+   "nilai_unik": null
+  },
+  "cd820": {
+   "min": 124.0,
+   "max": 6035.0,
+   "median": 865.0,
+   "nilai_unik": null
+  }
+ },
+ "target": "infected",
+ "model": {
+  "artikel": {
+   "skenario": "Artikel",
+   "label": "Skenario Artikel (SMOTE sebelum split + tuning)",
+   "metode": "SMOTE",
+   "tuning": true,
+   "params": {
+    "LightGBM": {
+     "model__learning_rate": 0.1,
+     "model__max_depth": 10,
+     "model__n_estimators": 200
+    },
+    "CatBoost": {
+     "model__depth": 6,
+     "model__learning_rate": 0.1
+    },
+    "XGBoost": {
+     "model__learning_rate": 0.1,
+     "model__max_depth": 10,
+     "model__n_estimators": 100
+    }
+   }
+  },
+  "s1": {
+   "skenario": "S1",
+   "label": "Skenario 1 (Split lalu SMOTE)",
+   "metode": "SMOTE",
+   "tuning": false,
+   "params": {
+    "LightGBM": null,
+    "CatBoost": null,
+    "XGBoost": null
+   }
+  },
+  "s2": {
+   "skenario": "S2",
+   "label": "Skenario 2 (SMOTE di pipeline)",
+   "metode": "SMOTE",
+   "tuning": false,
+   "params": {
+    "LightGBM": null,
+    "CatBoost": null,
+    "XGBoost": null
+   }
+  },
+  "s3": {
+   "skenario": "S3",
+   "label": "Skenario 3 (No Balancing + tuning)",
+   "metode": "No Balancing",
+   "tuning": true,
+   "params": {
+    "LightGBM": {
+     "model__learning_rate": 0.1,
+     "model__max_depth": 6,
+     "model__n_estimators": 100
+    },
+    "CatBoost": {
+     "model__depth": 10,
+     "model__learning_rate": 0.05
+    },
+    "XGBoost": {
+     "model__learning_rate": 0.05,
+     "model__max_depth": 10,
+     "model__n_estimators": 100
+    }
+   }
+  }
+ }
+}
